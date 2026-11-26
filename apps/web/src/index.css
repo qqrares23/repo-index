@@ -1,0 +1,97 @@
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "tailwindcss" source("./");
+@plugin "daisyui" {
+  themes: false;
+}
+
+/* "Card catalogue": warm paper and ink, one vermilion accent. Names stay light/dark so useTheme works unchanged. */
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #fdfcf9;
+  --color-base-200: #f5f2ec;
+  --color-base-300: #e6e1d7;
+  --color-base-content: #1f1d1a;
+  --color-primary: #c2410c;
+  --color-primary-content: #ffffff;
+  --color-secondary: #4d5b4a;
+  --color-secondary-content: #ffffff;
+  --color-accent: #b45309;
+  --color-accent-content: #ffffff;
+  --color-neutral: #2a2723;
+  --color-neutral-content: #f5f2ec;
+  --color-info: #2563eb;
+  --color-info-content: #ffffff;
+  --color-success: #15803d;
+  --color-success-content: #ffffff;
+  --color-warning: #b45309;
+  --color-warning-content: #ffffff;
+  --color-error: #b91c1c;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.375rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #171614;
+  --color-base-200: #12110f;
+  --color-base-300: #2c2a26;
+  --color-base-content: #ebe6dd;
+  --color-primary: #fb7a3c;
+  --color-primary-content: #1a0c04;
+  --color-secondary: #9fb09a;
+  --color-secondary-content: #11140f;
+  --color-accent: #f0a04b;
+  --color-accent-content: #1a1004;
+  --color-neutral: #ebe6dd;
+  --color-neutral-content: #171614;
+  --color-info: #6ea8fe;
+  --color-info-content: #06101f;
+  --color-success: #5cc98a;
+  --color-success-content: #04140a;
+  --color-warning: #f0a04b;
+  --color-warning-content: #1a1004;
+  --color-error: #f87171;
+  --color-error-content: #1f0505;
+  --radius-selector: 0.375rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", monospace;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  body {
+    @apply bg-base-200 text-base-content;
+  }
+  ::selection {
+    @apply bg-primary/20;
+  }
+}
+
+@utility eyebrow {
+  @apply font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-base-content/55;
+}

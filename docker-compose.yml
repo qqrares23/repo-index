@@ -1,0 +1,22 @@
+services:
+  repo-index:
+    build: .
+    image: repo-index:latest
+    container_name: repo-index
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # The container always listens on 8787; change HOST_PORT to expose it elsewhere.
+      PORT: "8787"
+      # Set DATABASE_URL in .env (e.g. libsql://…?authToken=…) to use a hosted database instead of the volume.
+      DATABASE_URL: ${DATABASE_URL:-file:/app/data/repo-index.db}
+    ports:
+      - "${HOST_PORT:-8787}:8787"
+    volumes:
+      - repo-index-data:/app/data
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+volumes:
+  repo-index-data:
